@@ -46,8 +46,8 @@ def test_debug_logs_every_environment_check(clean_env, monkeypatch, caplog):
     info = [r.getMessage() for r in caplog.records if r.levelno == logging.INFO]
     assert "environment variable OPENCODE=1 matches OpenCode" in debug
     assert "environment variable AI_AGENT is not set" in debug
-    # The process table check is skipped when the environment matched.
-    assert not any(m.startswith("checking the process table") for m in info)
+    # The process table check is skipped for the OpenCode match.
+    assert "checking the process table for OpenCode" not in info
     # Detection stopped at the first match: no later detector was tested.
     assert not any("GOOSE_TERMINAL" in m for m in debug)
 
@@ -100,6 +100,8 @@ def test_phase_checks_and_result_are_logged_at_info(
     is_this_ai(loglevel=logging.DEBUG)
     info = [r.getMessage() for r in caplog.records if r.levelno == logging.INFO]
     assert info == [
+        "checking environment variables for GitHub Copilot",
+        "checking the process table for GitHub Copilot",
         "checking environment variables for OpenCode",
         "detected agent harness: OpenCode",
     ]

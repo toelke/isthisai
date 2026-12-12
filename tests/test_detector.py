@@ -21,6 +21,7 @@ def test_agent_detector_is_abstract():
 
 def test_registry_lists_every_detector():
     assert [detector.name for detector in DETECTORS] == [
+        "GitHub Copilot",
         "OpenCode",
         "Pi",
         "goose",

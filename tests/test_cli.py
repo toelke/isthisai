@@ -90,8 +90,8 @@ def test_cli_debug_logs_every_test(clean_env, monkeypatch, caplog):
     assert "environment variable OPENCODE=1 matches OpenCode" in debug
     # Detection stopped at the first match: no later detector was tested.
     assert not any("GOOSE_TERMINAL" in m for m in debug)
-    # The process table check is skipped when the environment matched.
-    assert not any(m.startswith("checking the process table") for m in info)
+    # The process table check is skipped for the OpenCode match.
+    assert "checking the process table for OpenCode" not in info
     assert "DEBUG: environment variable OPENCODE=1 matches OpenCode" in result.stderr
     assert "INFO: detected agent harness: OpenCode" in result.stderr
 

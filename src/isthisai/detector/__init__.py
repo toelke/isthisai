@@ -146,6 +146,7 @@ def _check_process(
     return False
 
 
+from isthisai.detector.copilot import CopilotDetector  # noqa: E402
 from isthisai.detector.goose import GooseDetector  # noqa: E402
 from isthisai.detector.generic import GenericAgentDetector  # noqa: E402
 from isthisai.detector.opencode import OpenCodeDetector  # noqa: E402
@@ -153,6 +154,7 @@ from isthisai.detector.pi import PiDetector  # noqa: E402
 
 #: All detectors, in the order they are applied.
 DETECTORS: tuple[AgentDetector, ...] = (
+    CopilotDetector(),
     OpenCodeDetector(),
     PiDetector(),
     GooseDetector(),
